@@ -1,5 +1,7 @@
 # Garantaí
 
+![Marca do Garantaí: uma etiqueta de preço em forma de sinal de conferido](docs/imagens/marca.png)
+
 [![Verificar](https://github.com/matheusm/garantai/actions/workflows/verificar.yml/badge.svg)](https://github.com/matheusm/garantai/actions/workflows/verificar.yml)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
 [![Contribuições são bem-vindas](https://img.shields.io/badge/contribui%C3%A7%C3%B5es-bem--vindas-brightgreen.svg)](CONTRIBUTING.md)

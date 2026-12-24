@@ -1,10 +1,14 @@
 ---
 import { marca } from '@app/marca';
+import { SIMBOLO } from './inicio/imagens/simbolo';
 ---
 
 <header class="faixa-amarela">
   <nav class="conteudo" aria-label="Principal">
     <a class="nome" href="/">
+      <svg viewBox={SIMBOLO.caixa} aria-hidden="true">
+        <path fill="currentColor" fill-rule="evenodd" d={SIMBOLO.forma} />
+      </svg>
       {marca.nome}
     </a>
     {marca.repositorio !== null && (
@@ -30,9 +34,15 @@ import { marca } from '@app/marca';
   }
 
   .nome {
+    gap: 0.35em;
     font: var(--texto-wordmark);
     letter-spacing: var(--espacamento-wordmark);
     text-decoration: none;
+  }
+
+  svg {
+    height: 1.1em;
+    width: auto;
   }
 
   .acao {

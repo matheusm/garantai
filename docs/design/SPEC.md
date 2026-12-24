@@ -23,6 +23,13 @@ Convenções deste documento:
 
 ## 1. Linguagem visual
 
+**Símbolo:** a etiqueta de preço que é também o sinal de conferido, escolhida em 24/12/2026. É uma forma só, com um furo, em uma cor.
+
+- Tinta sobre amarelo é a versão principal, inclusive no ícone do app. Sobre tinta, o símbolo fica amarelo e o nome, branco.
+- O nome vem em Archivo 800, com espaço entre letras de -0,02 em, à direita do símbolo.
+- Não gire, não contorne e não ponha dentro de outra forma, fora o quadrado do ícone.
+- O desenho mora em `apps/site/src/componentes/inicio/imagens/simbolo.ts`. Depois de mudar, rode `pnpm --filter @app/site imagens`: ele regrava ícones, favicon, imagem social e a faixa do README.
+
 - Três superfícies chapadas: branco, amarelo `#FFD400` e tinta `#141414`. Sem sombra, degradê ou cartão flutuante.
 - O amarelo marca o que importa agora: a próxima a vencer, o item escolhido, a data final, a nota. Uma faixa por tela, de borda a borda. O lembrete é a exceção: a tela inteira é amarela.
 - Divisória tracejada de 1 px `#BDBDBD`, como picote de cupom.

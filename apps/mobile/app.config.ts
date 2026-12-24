@@ -25,7 +25,7 @@ const config: ExpoConfig = {
     adaptiveIcon: {
       foregroundImage: './assets/icone-android.png',
       monochromeImage: './assets/icone-android-monocromatico.png',
-      backgroundColor: cor.backgroundInverse,
+      backgroundColor: cor.backgroundHighlight,
     },
     blockedPermissions: [
       'android.permission.RECORD_AUDIO',

@@ -26,11 +26,11 @@ describe('símbolo', () => {
     expect(readFileSync(publico('/favicon.svg'), 'utf8')).toBe(favicon());
   });
 
-  it('recorta o sinal quando não há cor para ele', () => {
-    const base = { lado: 96, ocupa: 0.8, etiqueta: tokens.color.semantic.background };
-    expect(desenharSimbolo(base)).toContain('mask="url(#r)"');
-    const comSinal = desenharSimbolo({ ...base, sinal: tokens.color.semantic.text });
-    expect(comSinal).not.toContain('mask');
+  it('só pinta o fundo quando ele é pedido', () => {
+    const base = { lado: 96, ocupa: 0.8, cor: tokens.color.semantic.text };
+    const fundo = tokens.color.semantic.backgroundHighlight;
+    expect(desenharSimbolo(base)).not.toContain('M0 0h96v96H0z');
+    expect(desenharSimbolo({ ...base, fundo })).toContain(`fill="${fundo}" d="M0 0h96v96H0z"`);
   });
 
   it.each([

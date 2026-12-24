@@ -1,4 +1,4 @@
-/** Desenha a imagem social, o logo e os ícones do app a partir da marca e dos tokens. */
+/** Desenha a imagem social, a faixa do README, o logo e os ícones do app a partir da marca e dos tokens. */
 import { createRequire } from 'node:module';
 import marca from '@app/marca/marca.json' with { type: 'json' };
 import tokens from '@app/marca/tokens.json' with { type: 'json' };
@@ -79,12 +79,7 @@ export async function desenharSocial(): Promise<Buffer> {
     espacamentoEm: tokens.typography.site.display.letterSpacingEm,
     largura: 655,
   });
-  const etiqueta = desenharSimbolo({
-    lado: 480,
-    ocupa: 1,
-    etiqueta: cor.backgroundInverse,
-    sinal: cor.backgroundHighlight,
-  });
+  const simbolo = desenharSimbolo({ lado: 413, ocupa: 1, cor: cor.textOnHighlight });
   return sharp({
     create: {
       width: SOCIAL.largura,
@@ -96,55 +91,72 @@ export async function desenharSocial(): Promise<Buffer> {
     .composite([
       { input: nome.data, left: margem, top: margem },
       { input: titulo.data, left: margem, top: SOCIAL.altura - margem - titulo.info.height },
-      { input: Buffer.from(etiqueta), left: 727, top: 75 },
+      { input: Buffer.from(simbolo), left: 727, top: 44 },
     ])
     .withExif({ IFD0: { ImageDescription: textoDaSocial } })
     .png({ compressionLevel: 9 })
     .toBuffer();
 }
 
-const png = (svg: string) => sharp(Buffer.from(svg)).png({ compressionLevel: 9 });
-const naTinta = {
-  etiqueta: cor.backgroundHighlight,
-  sinal: cor.backgroundInverse,
-  fundo: cor.backgroundInverse,
-};
-const recortada = { etiqueta: cor.background };
+/** Símbolo e nome lado a lado, na proporção do desenho original. É a faixa do README. */
+export const MARCA = { largura: 1200, altura: 400 } as const;
 
-export const favicon = (): string => `${desenharSimbolo({ lado: 32, ocupa: 0.84, ...naTinta })}\n`;
+export async function desenharMarca(): Promise<Buffer> {
+  const lado = 232;
+  const espaco = 36;
+  const nome = await escrever({
+    conteudo: marca.nome,
+    tamanho: 168,
+    altura: 1,
+    espacamentoEm: -0.02,
+    largura: 900,
+  });
+  const inicio = Math.round((MARCA.largura - lado - espaco - nome.info.width) / 2);
+  const simbolo = desenharSimbolo({ lado, ocupa: 1, cor: cor.textOnHighlight });
+  return sharp({
+    create: {
+      width: MARCA.largura,
+      height: MARCA.altura,
+      channels: 3,
+      background: cor.backgroundHighlight,
+    },
+  })
+    .composite([
+      { input: Buffer.from(simbolo), left: inicio, top: (MARCA.altura - lado) / 2 },
+      {
+        input: nome.data,
+        left: inicio + lado + espaco,
+        top: Math.round((MARCA.altura - nome.info.height) / 2),
+      },
+    ])
+    .png({ compressionLevel: 9 })
+    .toBuffer();
+}
+
+const png = (svg: string) => sharp(Buffer.from(svg)).png({ compressionLevel: 9 });
+const noAmarelo = { cor: cor.textOnHighlight, fundo: cor.backgroundHighlight };
+
+export const favicon = (): string =>
+  `${desenharSimbolo({ lado: 32, ocupa: 0.84, ...noAmarelo })}\n`;
 
 /** A App Store recusa ícone com transparência. */
 const opaco = (lado: number) =>
-  png(desenharSimbolo({ lado, ocupa: 0.66, ...naTinta }))
+  png(desenharSimbolo({ lado, ocupa: 0.73, ...noAmarelo }))
     .removeAlpha()
     .toBuffer();
+
+/** Sem fundo: o sistema ou a tela de abertura pinta o que está atrás. */
+const solto = (lado: number, ocupa: number, tinta: string) =>
+  png(desenharSimbolo({ lado, ocupa, cor: tinta })).toBuffer();
 
 export const desenharLogo = (): Promise<Buffer> => opaco(512);
 
 /** Nome do arquivo em `apps/mobile/assets/` e como desenhar cada um. */
 export const ICONES_DO_APP: Readonly<Record<string, () => Promise<Buffer>>> = {
   'icone.png': () => opaco(1024),
-  // Android corta até um círculo de 66/108 do lado; a etiqueta inteira cabe nele.
-  'icone-android.png': () =>
-    png(
-      desenharSimbolo({
-        lado: 1024,
-        ocupa: 0.48,
-        etiqueta: cor.backgroundHighlight,
-        sinal: cor.backgroundInverse,
-      }),
-    ).toBuffer(),
-  'icone-android-monocromatico.png': () =>
-    png(desenharSimbolo({ lado: 1024, ocupa: 0.48, ...recortada })).toBuffer(),
-  'aviso-android.png': () =>
-    png(desenharSimbolo({ lado: 96, ocupa: 0.84, ...recortada })).toBuffer(),
-  'abertura.png': () =>
-    png(
-      desenharSimbolo({
-        lado: 1024,
-        ocupa: 0.8,
-        etiqueta: cor.backgroundInverse,
-        sinal: cor.backgroundHighlight,
-      }),
-    ).toBuffer(),
+  // Android corta até um círculo de 66/108 do lado; o símbolo inteiro cabe nele.
+  'icone-android.png': () => solto(1024, 0.5, cor.textOnHighlight),
+  'icone-android-monocromatico.png': () => solto(1024, 0.5, cor.background),
+  'aviso-android.png': () => solto(96, 0.92, cor.background),
+  'abertura.png': () => solto(1024, 0.92, cor.textOnHighlight),
 };
