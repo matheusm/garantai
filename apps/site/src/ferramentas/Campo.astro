@@ -1,0 +1,52 @@
+---
+interface Props {
+  campo: string;
+  rotulo: string;
+  tipo?: 'texto' | 'data' | 'inteiro' | 'longo';
+  ajuda?: string;
+  obrigatorio?: boolean;
+  /** "campo=a|b": só aparece com um desses valores. */
+  quando?: string;
+  /** Já visível no HTML, quando a condição vale para a escolha inicial. */
+  visivel?: boolean;
+}
+
+const { campo, rotulo, tipo = 'texto', ajuda, obrigatorio = false } = Astro.props;
+const { quando, visivel = quando === undefined } = Astro.props;
+const descricao = [ajuda !== undefined && `${campo}-ajuda`, `${campo}-erro`]
+  .filter(Boolean)
+  .join(' ');
+const comum = {
+  id: campo,
+  name: campo,
+  autocomplete: 'off',
+  'aria-describedby': descricao,
+  'aria-required': obrigatorio ? 'true' : undefined,
+} as const;
+---
+
+<div class="campo" data-quando={quando} hidden={!visivel}>
+  <label for={campo}>
+    {rotulo}
+    {!obrigatorio && <span class="opcional">{' (opcional)'}</span>}
+  </label>
+  {ajuda !== undefined && (
+    <p class="ajuda" id={`${campo}-ajuda`}>
+      {ajuda}
+    </p>
+  )}
+  {tipo === 'longo' && <textarea {...comum} rows="3" maxlength="600" />}
+  {tipo === 'texto' && <input {...comum} type="text" maxlength="120" />}
+  {tipo === 'inteiro' && <input {...comum} type="text" inputmode="numeric" maxlength="4" />}
+  {tipo === 'data' && (
+    <input
+      {...comum}
+      type="text"
+      inputmode="numeric"
+      maxlength="10"
+      placeholder="dd/mm/aaaa"
+      data-data
+    />
+  )}
+  <p class="erro" id={`${campo}-erro`} hidden></p>
+</div>

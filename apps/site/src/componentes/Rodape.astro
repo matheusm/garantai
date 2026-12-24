@@ -1,0 +1,50 @@
+---
+import { PAGINAS } from '../lib/paginas';
+
+const ferramentas = [PAGINAS.calculadora, PAGINAS.conserto, PAGINAS.mensagem];
+const projeto = [PAGINAS.sobre, PAGINAS.privacidade];
+---
+
+<footer class="conteudo">
+  {[
+    { titulo: 'Deu defeito agora?', paginas: ferramentas },
+    { titulo: 'O projeto', paginas: projeto },
+  ].map(({ titulo, paginas }) => (
+    <nav aria-label={titulo}>
+      <p>{titulo}</p>
+      <ul>
+        {paginas.map(({ caminho, rotulo }) => (
+          <li>
+            <a href={caminho}>{rotulo}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  ))}
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 80px;
+    padding-block: 40px;
+  }
+
+  p {
+    font: var(--texto-action);
+  }
+
+  ul {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--toque-minimo);
+    font: var(--texto-note);
+  }
+</style>

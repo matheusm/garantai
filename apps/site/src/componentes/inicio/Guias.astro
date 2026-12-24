@@ -1,0 +1,32 @@
+---
+import { PAGINAS, type Pagina } from '../../lib/paginas';
+
+const guias = Object.values<Pagina>(PAGINAS).filter(({ tipo }) => tipo === 'guia');
+---
+
+<ul>
+  {guias.map(({ caminho, rotulo }) => (
+    <li>
+      <a href={caminho}>{rotulo}</a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li + li {
+    border-top: var(--divisoria);
+  }
+
+  a {
+    display: block;
+    padding-block: var(--espaco-row-block);
+    font: var(--texto-action);
+    text-underline-offset: 4px;
+  }
+</style>

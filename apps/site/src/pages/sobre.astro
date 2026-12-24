@@ -1,0 +1,105 @@
+---
+import { marca } from '@app/marca';
+import Texto from '../componentes/guia/Texto.astro';
+import Interna from '../layouts/Interna.astro';
+import { PAGINAS } from '../lib/paginas';
+
+const { nome, repositorio } = marca;
+---
+
+<Interna pagina={PAGINAS.sobre}>
+  <p class="resumo">
+    O {nome} é um projeto gratuito e de código aberto. Ele ajuda a guardar notas de compra e a agir
+    quando um aparelho dá defeito.
+  </p>
+  <Texto>
+    <h2>Quem mantém</h2>
+    <p>
+      É um projeto independente. Não tem vínculo com Procon, Idec, STJ, governo, lojas, fabricantes
+      ou com os provedores de consulta de nota.
+    </p>
+    {repositorio !== null ? (
+      <p>
+        O código, as pessoas que contribuem e o histórico de mudanças estão no{' '}
+        <a href={repositorio}>repositório público</a>.
+      </p>
+    ) : (
+      <p>O repositório público, com o código e o histórico de mudanças, ainda não está no ar.</p>
+    )}
+
+    <h2>Quem ganha com isso</h2>
+    <p>
+      O app e as ferramentas são grátis, sem anúncio e sem assinatura. Os links para outras empresas
+      não têm código de indicação. Se você usar um provedor de consulta de nota, paga direto a ele,
+      pelo preço dele.
+    </p>
+
+    <h2>Como os textos são feitos</h2>
+    <ul>
+      <li>
+        <strong>Fontes:</strong> primeiro a lei, depois decisões do STJ, órgãos federais, Procons e
+        o Idec, que é uma associação de consumidores.
+      </li>
+      <li>
+        <strong>Separação:</strong> cada guia diz o que está na lei, o que um tribunal decidiu em um
+        caso e o que um órgão orienta. Quando as fontes divergem, o texto avisa.
+      </li>
+      <li>
+        <strong>Leitura:</strong> cada fonte citada nos guias foi aberta, e a data aparece no fim da
+        página. O que não conseguimos confirmar fica de fora ou aparece como não localizado.
+      </li>
+      <li>
+        <strong>Uso de IA:</strong> os textos foram escritos com ajuda de inteligência artificial, a
+        partir dessas fontes. Ela pode errar. Confira o link antes de tomar uma decisão importante.
+      </li>
+      <li>
+        <strong>Revisão jurídica:</strong> ainda não houve. Nenhum advogado revisou estes textos.
+      </li>
+    </ul>
+    <p>
+      O conteúdo é informação geral e não substitui orientação para o seu caso. Procure o Procon, a
+      Defensoria Pública ou um advogado se tiver dúvida.
+    </p>
+
+    <h2>Quando os textos mudam</h2>
+    <p>
+      A data de conferência só muda quando o conteúdo muda de forma relevante. A intenção é reler os
+      guias a cada seis meses e quando houver decisão nova.
+    </p>
+
+    <h2>Achou um erro ou precisa de ajuda?</h2>
+    {repositorio !== null ? (
+      <p>
+        Abra um aviso no <a href={`${repositorio}/issues`}>repositório</a> e diga a página, o trecho
+        e, se possível, a fonte correta. O aviso é público: não envie nota, CPF, código de nota nem
+        chave de provedor.
+      </p>
+    ) : (
+      <p>
+        O canal para avisos será o repositório público, quando ele estiver no ar. Ele será aberto a
+        todos: nunca envie nota, CPF, código de nota nem chave de provedor.
+      </p>
+    )}
+    <p>
+      Não analisamos casos nem falamos com empresas por você. Para reclamar de uma empresa, veja{' '}
+      <a href={PAGINAS.comoAcionar.caminho}>como acionar a garantia</a>.
+    </p>
+
+    <h2>Licenças e dados</h2>
+    <p>
+      O código usa a licença MIT. A fonte Archivo, do The Archivo Project Authors, usa a{' '}
+      <a href="/licencas/archivo-OFL.txt">SIL Open Font License 1.1</a>.
+    </p>
+    <p>
+      Veja o que fica no aparelho e o que pode sair dele em{' '}
+      <a href={PAGINAS.privacidade.caminho}>privacidade</a>, ou volte ao{' '}
+      <a href={PAGINAS.inicio.caminho}>início</a>.
+    </p>
+  </Texto>
+</Interna>
+
+<style>
+  .resumo {
+    font: var(--texto-lead);
+  }
+</style>

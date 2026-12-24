@@ -1,0 +1,32 @@
+---
+/** Moldura das três ferramentas. O botão só liga com JavaScript; veja formulario.ts. */
+import './ferramentas.css';
+
+interface Props {
+  titulo: string;
+  botao: string;
+}
+
+const { titulo, botao } = Astro.props;
+---
+
+<form
+  class="ferramenta"
+  id="ferramenta"
+  autocomplete="off"
+  novalidate
+  aria-labelledby="titulo-form"
+>
+  <h2 id="titulo-form">{titulo}</h2>
+  <noscript>
+    <p>
+      O formulário precisa de JavaScript, que está desligado neste navegador. A explicação e o
+      exemplo desta página mostram como fazer sem ele.
+    </p>
+  </noscript>
+  <slot />
+  <button class="botao" type="submit" disabled>
+    {botao}
+  </button>
+  <p class="ajuda">O que você digita fica nesta página. Nada é enviado nem guardado.</p>
+</form>

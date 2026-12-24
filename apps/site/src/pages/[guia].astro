@@ -1,0 +1,45 @@
+---
+import { getCollection, render } from 'astro:content';
+import AvisoJuridico from '../componentes/AvisoJuridico.astro';
+import { apoioDoGuia } from '../componentes/guia/apoio';
+import Ferramenta from '../componentes/guia/Ferramenta.astro';
+import Fontes from '../componentes/guia/Fontes.astro';
+import Relacionadas from '../componentes/guia/Relacionadas.astro';
+import Texto from '../componentes/guia/Texto.astro';
+import Interna from '../layouts/Interna.astro';
+import { dadosDoArtigo } from '../lib/dadosEstruturados';
+import { IMAGEM_PADRAO } from '../lib/imagens';
+import { paginaDoGuia } from '../lib/paginas';
+
+export async function getStaticPaths() {
+  const guias = await getCollection('guias');
+  return guias.map((guia) => ({ params: { guia: guia.id }, props: { guia } }));
+}
+
+const { guia } = Astro.props;
+const { resumo, fontes, revisadoEm } = guia.data;
+const pagina = paginaDoGuia(guia.id);
+const apoio = apoioDoGuia(pagina);
+const { Content } = await render(guia);
+---
+
+<Interna
+  pagina={pagina}
+  tipo="article"
+  dados={[dadosDoArtigo(pagina, guia.data, IMAGEM_PADRAO.caminho)]}
+>
+  <p class="resumo">{resumo}</p>
+  <Ferramenta apoio={apoio} />
+  <Texto>
+    <Content />
+  </Texto>
+  <Fontes fontes={fontes} revisadoEm={revisadoEm} />
+  <AvisoJuridico />
+  <Relacionadas paginas={apoio.relacionadas} />
+</Interna>
+
+<style>
+  .resumo {
+    font: var(--texto-lead);
+  }
+</style>

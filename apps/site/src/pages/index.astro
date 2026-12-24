@@ -1,0 +1,69 @@
+---
+import Chamada from '../componentes/inicio/Chamada.astro';
+import Fechamento from '../componentes/inicio/Fechamento.astro';
+import Guias from '../componentes/inicio/Guias.astro';
+import Linha from '../componentes/inicio/Linha.astro';
+import Secao from '../componentes/inicio/Secao.astro';
+import Base from '../layouts/Base.astro';
+import { dadosDoProjeto, dadosDoSite } from '../lib/dadosEstruturados';
+import { LOGO } from '../lib/imagens';
+import { PAGINAS } from '../lib/paginas';
+
+const FERRAMENTAS = 'ferramentas';
+---
+
+<Base pagina={PAGINAS.inicio} dados={[dadosDoSite(), dadosDoProjeto(LOGO)]}>
+  <Chamada ferramentas={FERRAMENTAS} />
+
+  <Secao
+    id={FERRAMENTAS}
+    titulo="Deu defeito agora?"
+    apoio="Três ferramentas grátis, sem cadastro e sem instalar nada."
+  >
+    <Linha titulo={PAGINAS.calculadora.rotulo} href={PAGINAS.calculadora.caminho}>
+      Informe a data de entrega e o prazo do fabricante para ver quando a garantia termina.
+    </Linha>
+    <Linha titulo={PAGINAS.conserto.rotulo} href={PAGINAS.conserto.caminho}>
+      Conte os dias desde o pedido de conserto e veja as exceções ao prazo de 30 dias.
+    </Linha>
+    <Linha titulo={PAGINAS.mensagem.rotulo} href={PAGINAS.mensagem.caminho}>
+      Preencha os dados do produto e copie um texto para a loja, o fabricante ou a assistência.
+    </Linha>
+  </Secao>
+
+  <Secao titulo="Guarde hoje, use quando precisar">
+    <Linha titulo="Guarde a nota">
+      Leia o código, tire uma foto ou compartilhe o PDF da compra online. Confira os dados antes de
+      guardar.
+    </Linha>
+    <Linha titulo="Receba avisos">Lembramos você 45, 30 e 10 dias antes do fim da garantia.</Linha>
+    <Linha titulo="Acione a garantia">
+      Nota e data prontas para enviar, com o passo a passo do que fazer.
+    </Linha>
+  </Secao>
+
+  <Secao titulo="Antes de usar o app">
+    <Linha titulo="É grátis mesmo?">
+      Sim, e não pede conta. Só a consulta em um provedor pode ter custo: ela é opcional, usa uma
+      chave sua, e quem cobra é o provedor que você escolher.
+    </Linha>
+    <Linha titulo="Onde ficam os dados?">
+      No seu aparelho. O sistema pode incluir esses dados na cópia de segurança da sua conta, como a
+      do Google no Android. Ao consultar uma nota, o código dela vai para a Sefaz ou para o provedor
+      escolhido. No Android, o leitor da câmera, do Google, envia a ele dados técnicos, sem a
+      imagem.
+      <a href={PAGINAS.privacidade.caminho}>Veja o que sai do aparelho</a>.
+    </Linha>
+    <Linha titulo="Preciso de chave de consulta?">
+      Não. Em cupom de Alagoas, o app busca os dados direto na Sefaz, sem chave. Nos outros, dá para
+      fotografar a nota, guardar o PDF e preencher os dados à mão. A integração com os provedores
+      ainda não foi testada com chave real.
+    </Linha>
+  </Secao>
+
+  <Secao titulo="Entenda antes de reclamar">
+    <Guias />
+  </Secao>
+
+  <Fechamento />
+</Base>

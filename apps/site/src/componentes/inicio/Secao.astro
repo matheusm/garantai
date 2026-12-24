@@ -1,0 +1,66 @@
+---
+/** Título à esquerda e conteúdo à direita; uma coluna no celular. */
+interface Props {
+  titulo: string;
+  apoio?: string;
+  id?: string;
+}
+
+const { titulo, apoio, id } = Astro.props;
+---
+
+<section class="conteudo" id={id}>
+  <div class="grade">
+    <div class="cabeca">
+      <h2>{titulo}</h2>
+      {apoio !== undefined && <p>{apoio}</p>}
+    </div>
+    <div>
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  section + section .grade {
+    border-top: var(--divisoria);
+  }
+
+  .grade {
+    display: grid;
+    gap: 32px;
+    padding-block: 64px;
+  }
+
+  h2 {
+    font: var(--texto-section-title);
+    font-size: min(2.25rem, 12vw);
+    line-height: calc(40 / 36);
+    letter-spacing: var(--espacamento-section-title);
+  }
+
+  p {
+    margin-top: 16px;
+    color: var(--cor-text-muted);
+  }
+
+  @media (min-width: 48em) {
+    .grade {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 40px;
+      padding-block: 80px;
+    }
+  }
+
+  @media (min-width: 75em) {
+    .grade {
+      grid-template-columns: 420px minmax(0, 1fr);
+      gap: var(--espaco-site-section-gap);
+      padding-block: var(--espaco-site-section-block);
+    }
+
+    h2 {
+      font: var(--texto-section-title);
+    }
+  }
+</style>

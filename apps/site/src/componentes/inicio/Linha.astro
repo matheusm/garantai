@@ -1,0 +1,65 @@
+---
+/** Título e explicação lado a lado, com divisória tracejada entre as linhas. */
+interface Props {
+  titulo: string;
+  href?: string;
+}
+
+const { titulo, href } = Astro.props;
+---
+
+<div class="linha">
+  <h3>{href === undefined ? titulo : <a href={href}>{titulo}</a>}</h3>
+  <p>
+    <slot />
+  </p>
+</div>
+
+<style>
+  .linha {
+    display: grid;
+    gap: 8px;
+    padding-block: var(--espaco-site-feature-block);
+  }
+
+  .linha:first-child {
+    padding-top: 0;
+  }
+
+  .linha:last-child {
+    padding-bottom: 0;
+  }
+
+  .linha + .linha {
+    border-top: var(--divisoria);
+  }
+
+  h3 {
+    font: var(--texto-feature-title);
+  }
+
+  /* 32 de linha mais 6 em cima e embaixo dão 44 de toque sem mexer no desenho. */
+  a {
+    display: inline-block;
+    margin-block: -6px;
+    padding-block: 6px;
+    text-underline-offset: 4px;
+  }
+
+  p {
+    color: var(--cor-text-muted);
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+
+  @media (min-width: 75em) {
+    .linha {
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: var(--espaco-site-feature-gap);
+    }
+
+    p {
+      font: var(--texto-feature-body);
+    }
+  }
+</style>

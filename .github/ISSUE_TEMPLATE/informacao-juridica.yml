@@ -1,0 +1,45 @@
+name: Erro em informação jurídica
+description: Um texto do site ou do app sobre garantia está errado ou desatualizado.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Este relato é público
+
+        **Não publique nota, CPF, chave de acesso ou chave de API.** Isso vale para texto, foto e captura de tela.
+        O QR Code e o código de 44 posições da nota também contam. Cubra tudo antes de enviar.
+  - type: markdown
+    attributes:
+      value: |
+        Aqui corrigimos textos. Não analisamos casos. Para o seu caso, procure o Procon, a Defensoria Pública ou um advogado.
+  - type: input
+    id: onde
+    attributes:
+      label: Página ou tela
+    validations:
+      required: true
+  - type: textarea
+    id: trecho
+    attributes:
+      label: Trecho com problema
+      description: Copie a frase como está.
+    validations:
+      required: true
+  - type: textarea
+    id: correcao
+    attributes:
+      label: O que está errado e qual seria o certo?
+    validations:
+      required: true
+  - type: textarea
+    id: fonte
+    attributes:
+      label: Fonte
+      description: Link da lei, da decisão ou do órgão oficial. Sem fonte, a correção pode demorar mais.
+  - type: checkboxes
+    id: privacidade
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: Conferi o texto e as imagens. Não há nota, CPF, chave de acesso nem chave de API.
+          required: true

@@ -1,0 +1,58 @@
+name: Novo provedor
+description: Sugira um serviço de consulta de nota fiscal.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Este relato é público
+
+        **Não publique nota, CPF, chave de acesso ou chave de API.** Isso vale para texto, foto e captura de tela.
+        O QR Code e o código de 44 posições da nota também contam. Cubra tudo antes de enviar.
+  - type: input
+    id: nome
+    attributes:
+      label: Nome e site oficial
+    validations:
+      required: true
+  - type: input
+    id: documentacao
+    attributes:
+      label: Link da documentação pública da API
+    validations:
+      required: true
+  - type: checkboxes
+    id: modelos
+    attributes:
+      label: Notas que ele consulta
+      options:
+        - label: NFC-e (cupom com QR Code)
+        - label: NF-e (comum em compras pela internet)
+        - label: Outra
+  - type: textarea
+    id: custo
+    attributes:
+      label: Custo
+      description: Preço, mínimo mensal e se consulta com erro é cobrada. Inclua o link.
+    validations:
+      required: true
+  - type: textarea
+    id: dados
+    attributes:
+      label: Dados enviados e política de privacidade
+      description: O que sai do aparelho, por quanto tempo fica guardado e o link da política.
+    validations:
+      required: true
+  - type: textarea
+    id: termos
+    attributes:
+      label: Uso da chave própria em app de terceiro
+      description: Os termos permitem? Cole o link. Se não souber, escreva que não sabe.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacidade
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: Conferi o texto e as imagens. Não há nota, CPF, chave de acesso nem chave de API.
+          required: true

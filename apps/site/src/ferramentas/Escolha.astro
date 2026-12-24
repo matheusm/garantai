@@ -1,0 +1,34 @@
+---
+interface Props {
+  campo: string;
+  rotulo: string;
+  ajuda?: string;
+  /** A primeira opção começa marcada. */
+  opcoes: readonly { valor: string; rotulo: string }[];
+  quando?: string;
+}
+
+const { campo, rotulo, ajuda, opcoes, quando } = Astro.props;
+---
+
+<fieldset
+  class="campo"
+  data-quando={quando}
+  hidden={quando !== undefined}
+  aria-describedby={ajuda === undefined ? undefined : `${campo}-ajuda`}
+>
+  <legend>{rotulo}</legend>
+  {ajuda !== undefined && (
+    <p class="ajuda" id={`${campo}-ajuda`}>
+      {ajuda}
+    </p>
+  )}
+  <div class="opcoes">
+    {opcoes.map((opcao, indice) => (
+      <label class="opcao">
+        <input type="radio" name={campo} value={opcao.valor} checked={indice === 0} />
+        {opcao.rotulo}
+      </label>
+    ))}
+  </div>
+</fieldset>

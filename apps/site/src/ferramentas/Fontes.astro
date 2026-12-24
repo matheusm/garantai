@@ -1,0 +1,21 @@
+---
+import { FONTES, type CodigoFonte } from './fontes';
+
+interface Props {
+  codigos: readonly CodigoFonte[];
+}
+
+const { codigos } = Astro.props;
+---
+
+<section class="secao" aria-labelledby="fontes">
+  <h2 id="fontes">Fontes</h2>
+  <p>Páginas consultadas em 24/12/2026.</p>
+  <ul>
+    {codigos.map((codigo) => (
+      <li>
+        <a href={FONTES[codigo].url}>{FONTES[codigo].nome}</a>
+      </li>
+    ))}
+  </ul>
+</section>

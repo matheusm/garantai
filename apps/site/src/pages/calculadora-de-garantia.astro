@@ -1,0 +1,171 @@
+---
+import { dataCivil, formatarDataNumerica, somarMeses } from '@app/core';
+import { marca } from '@app/marca';
+import AvisoJuridico from '../componentes/AvisoJuridico.astro';
+import { appPublicado } from '../componentes/inicio/acoes';
+import Campo from '../ferramentas/Campo.astro';
+import Escolha from '../ferramentas/Escolha.astro';
+import { exemploCalculadora } from '../ferramentas/exemplos';
+import Fonte from '../ferramentas/Fonte.astro';
+import Fontes from '../ferramentas/Fontes.astro';
+import Formulario from '../ferramentas/Formulario.astro';
+import Links from '../ferramentas/Links.astro';
+import Resultado from '../ferramentas/Resultado.astro';
+import Interna from '../layouts/Interna.astro';
+import { PAGINAS } from '../lib/paginas';
+
+const umMesDepois = formatarDataNumerica(somarMeses(dataCivil('2026-01-31'), 1));
+---
+
+<Interna pagina={PAGINAS.calculadora}>
+  <p>
+    Informe a data de entrega e, se houver, o prazo do termo do fabricante. A conta mostra cada
+    garantia separada, porque cada uma tem um começo e um fim.
+  </p>
+
+  <Formulario titulo="Seu produto" botao="Calcular as datas">
+    <Campo
+      campo="entrega"
+      rotulo="Data de entrega"
+      tipo="data"
+      obrigatorio
+      ajuda="O dia em que você recebeu o produto. Em loja física, costuma ser o dia da compra."
+    />
+    <Escolha
+      campo="bem"
+      rotulo="Tipo de produto"
+      ajuda="Durável é o que se usa por muito tempo, como eletrodoméstico, celular ou móvel. Não durável é o que acaba com o uso, como alimento ou cosmético."
+      opcoes={[
+        { valor: 'duravel', rotulo: 'Durável' },
+        { valor: 'nao-duravel', rotulo: 'Não durável' },
+      ]}
+    />
+    <Campo
+      campo="meses"
+      rotulo="Garantia do fabricante, em meses"
+      tipo="inteiro"
+      ajuda="Copie do termo de garantia ou do manual. Um ano são 12 meses."
+    />
+    <Campo
+      campo="inicioFabricante"
+      rotulo="Início da garantia do fabricante"
+      tipo="data"
+      ajuda="Alguns termos contam da data da nota. Se ficar vazio, usamos a data de entrega."
+    />
+    <Campo
+      campo="inicioEstendida"
+      rotulo="Início da garantia estendida"
+      tipo="data"
+      ajuda="Copie da apólice, se você contratou."
+    />
+    <Campo campo="fimEstendida" rotulo="Fim da garantia estendida" tipo="data" />
+  </Formulario>
+
+  <div
+    class="resultado"
+    id="resultado"
+    role="region"
+    aria-live="polite"
+    aria-label="Resultado"
+  ></div>
+
+  <section class="secao" aria-labelledby="excecoes">
+    <h2 id="excecoes">O que pode mudar essas datas</h2>
+    <h3>Defeito que estava escondido</h3>
+    <p>
+      Para defeito oculto, a lei conta o prazo legal a partir do momento em que ele fica evidente,
+      não da entrega (<Fonte codigo="cdc">CDC, art. 26, § 3º</Fonte>). Por isso, a data da garantia
+      legal acima vale para defeito aparente, aquele fácil de notar.
+    </p>
+    <h3>Garantia legal depois da garantia do fabricante</h3>
+    <p>
+      A lei diz que a garantia contratual complementa a legal (
+      <Fonte codigo="cdc">CDC, art. 50</Fonte>), sem explicar como contar as duas. O{' '}
+      <Fonte codigo="almg">Procon da Assembleia de Minas</Fonte> orienta que os prazos se somam. O{' '}
+      <Fonte codigo="tjdft">TJDFT</Fonte> tem decisões que só começam o prazo legal quando a
+      garantia contratual acaba.
+    </p>
+    <p>
+      O STJ decidiu no mesmo sentido em um caso de 2023: o prazo da lei para reclamar não corre
+      durante a garantia contratual. Era um veículo zero-quilômetro que, nesse período, foi
+      apresentado com defeitos várias vezes (
+      <Fonte codigo="tjdft">AgInt no REsp 2.016.080, em trecho publicado pelo TJDFT</Fonte>). Ainda
+      assim, trate a soma como possibilidade, não como data garantida, e não deixe para depois.
+    </p>
+    <h3>Entrega, compra ou nota</h3>
+    <p>
+      A lei conta da entrega (<Fonte codigo="cdc">CDC, art. 26, § 1º</Fonte>). Outros materiais
+      falam em data da compra ou da nota, como o <Fonte codigo="idecPrazos">Idec</Fonte> ao tratar
+      da garantia do fabricante. Se as datas forem diferentes no seu caso, siga o que está escrito
+      no termo e, para não correr risco, considere a que termina antes.
+    </p>
+  </section>
+
+  <div class="aviso">
+    <AvisoJuridico />
+  </div>
+
+  <section class="secao" aria-labelledby="exemplo">
+    <h2 id="exemplo">Exemplo resolvido</h2>
+    <p>
+      Uma geladeira foi entregue em 10/03/2026, com 12 meses de garantia do fabricante e uma
+      estendida de 11/03/2027 a 10/03/2028. Em 24/12/2026, a conta fica assim:
+    </p>
+    <Resultado visao={exemploCalculadora} />
+  </section>
+
+  <section class="secao" aria-labelledby="como-contar">
+    <h2 id="como-contar">Como contar sem a ferramenta</h2>
+    <ol>
+      <li>
+        Garantia legal: some 90 dias à entrega, para produto durável, ou 30 dias, para não durável.
+        O dia da entrega não conta e o último dia conta.
+      </li>
+      <li>
+        Garantia do fabricante: some os meses do termo. Ela acaba no dia de mesmo número. Se esse
+        dia não existir no mês, acaba no dia seguinte: 31/01/2026 mais 1 mês dá {umMesDepois}.
+      </li>
+      <li>Garantia estendida: use as datas da apólice, sem fazer conta.</li>
+    </ol>
+    <p>
+      A regra dos dias e dos meses está no{' '}
+      <Fonte codigo="codigoCivil">Código Civil, art. 132</Fonte>. Os 90 e os 30 dias estão no{' '}
+      <Fonte codigo="cdc">CDC, art. 26</Fonte>.
+    </p>
+  </section>
+
+  <section class="secao" aria-labelledby="sem-termo">
+    <h2 id="sem-termo">Não tenho o termo do fabricante</h2>
+    <p>
+      A garantia legal não depende de termo escrito (<Fonte codigo="cdc">CDC, art. 24</Fonte>). A do
+      fabricante depende do que ele ofereceu. Procure o prazo no manual, na caixa ou no site da
+      marca antes de usar um número.
+    </p>
+  </section>
+
+  <Links
+    links={[
+      { pagina: PAGINAS.mensagem, texto: 'Montar a mensagem para acionar a garantia' },
+      { pagina: PAGINAS.depoisDaGarantia, texto: 'O defeito apareceu depois da garantia' },
+      {
+        pagina: PAGINAS.tiposDeGarantia,
+        texto: 'Diferença entre legal, do fabricante e estendida',
+      },
+      {
+        pagina: PAGINAS.inicio,
+        texto: appPublicado(marca)
+          ? 'Guardar a nota e receber avisos no app'
+          : 'Conhecer o app de notas e avisos, ainda em construção',
+      },
+    ]}
+  />
+
+  <Fontes codigos={['cdc', 'codigoCivil', 'tjdft', 'almg', 'idecPrazos']} />
+</Interna>
+
+<script>
+  import { CAMPOS_CALCULADORA, montarCalculadora } from '../ferramentas/calculadora';
+  import { ligarPaginaDeConta } from '../ferramentas/paginaConta';
+
+  ligarPaginaDeConta(CAMPOS_CALCULADORA, montarCalculadora);
+</script>

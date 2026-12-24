@@ -1,0 +1,41 @@
+---
+import { SITUACAO, type ProvedorExplicado } from './provedores';
+
+interface Props {
+  provedor: ProvedorExplicado;
+}
+
+const { nome, recebe, guarda, custo, links } = Astro.props.provedor;
+---
+
+<h3>{nome}</h3>
+<p>{SITUACAO}</p>
+<ul>
+  <li>
+    <strong>O que recebe:</strong> {recebe}
+  </li>
+  <li>
+    <strong>O que guarda:</strong> {guarda}
+  </li>
+  <li>
+    <strong>Quanto custa:</strong> {custo}
+  </li>
+</ul>
+<p class="links">
+  {links.map(({ rotulo, url }) => (
+    <a href={url}>{rotulo}</a>
+  ))}
+</p>
+
+<style>
+  .links {
+    display: grid;
+    justify-items: start;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--toque-minimo);
+  }
+</style>

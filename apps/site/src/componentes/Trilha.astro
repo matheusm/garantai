@@ -1,0 +1,41 @@
+---
+import { PAGINAS, type Pagina } from '../lib/paginas';
+
+interface Props {
+  pagina: Pagina;
+}
+
+const { pagina } = Astro.props;
+---
+
+<nav aria-label="Você está em">
+  <ol>
+    <li>
+      <a href={PAGINAS.inicio.caminho}>{PAGINAS.inicio.rotulo}</a>
+    </li>
+    <li aria-current="page">{pagina.rotulo}</li>
+  </ol>
+</nav>
+
+<style>
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font: var(--texto-note);
+  }
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--toque-minimo);
+  }
+
+  li + li::before {
+    content: '/';
+    margin-inline-end: 8px;
+  }
+</style>

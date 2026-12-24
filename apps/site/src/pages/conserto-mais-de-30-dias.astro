@@ -1,0 +1,177 @@
+---
+import AvisoJuridico from '../componentes/AvisoJuridico.astro';
+import Campo from '../ferramentas/Campo.astro';
+import Escolha from '../ferramentas/Escolha.astro';
+import Excecoes from '../ferramentas/Excecoes.astro';
+import { exemploConserto } from '../ferramentas/exemplos';
+import Fonte from '../ferramentas/Fonte.astro';
+import Fontes from '../ferramentas/Fontes.astro';
+import Formulario from '../ferramentas/Formulario.astro';
+import Links from '../ferramentas/Links.astro';
+import Resultado from '../ferramentas/Resultado.astro';
+import Interna from '../layouts/Interna.astro';
+import { PAGINAS } from '../lib/paginas';
+---
+
+<Interna pagina={PAGINAS.conserto}>
+  <p>
+    Em geral, a lei dá até 30 dias para resolver o defeito (
+    <Fonte codigo="cdc">CDC, art. 18, § 1º</Fonte>). Informe a data em que você reclamou e veja em
+    que dia da conta está. Há exceções, listadas logo depois do resultado.
+  </p>
+
+  <Formulario titulo="Seu conserto" botao="Contar o prazo">
+    <Campo
+      campo="pedidoEm"
+      rotulo="Data da primeira reclamação"
+      tipo="data"
+      obrigatorio
+      ajuda="A primeira que você consegue provar, com protocolo, e-mail, mensagem ou ordem de serviço."
+    />
+    <Campo
+      campo="entregueEm"
+      rotulo="Entrada na assistência"
+      tipo="data"
+      ajuda="Só se foi em outro dia. A data está na ordem de serviço."
+    />
+    <Escolha
+      campo="repetido"
+      rotulo="O aparelho já tinha ido para conserto antes?"
+      opcoes={[
+        { valor: 'nao', rotulo: 'Não' },
+        { valor: 'mesmo', rotulo: 'Sim, pelo mesmo defeito' },
+        { valor: 'outro', rotulo: 'Sim, por outro defeito' },
+      ]}
+    />
+    <Escolha
+      campo="voltou"
+      rotulo="O aparelho já voltou consertado?"
+      opcoes={[
+        { valor: 'nao', rotulo: 'Ainda não' },
+        { valor: 'sim', rotulo: 'Já voltou' },
+      ]}
+    />
+    <Campo
+      campo="resolvidoEm"
+      rotulo="Data em que voltou consertado"
+      tipo="data"
+      obrigatorio
+      quando="voltou=sim"
+    />
+    <Escolha
+      campo="combinado"
+      rotulo="Você combinou outro prazo por escrito?"
+      opcoes={[
+        { valor: 'nao', rotulo: 'Não' },
+        { valor: 'sim', rotulo: 'Sim' },
+      ]}
+    />
+    <Campo
+      campo="prazoDias"
+      rotulo="Prazo combinado, em dias"
+      tipo="inteiro"
+      obrigatorio
+      ajuda="De 7 a 180 dias."
+      quando="combinado=sim"
+    />
+  </Formulario>
+
+  <div
+    class="resultado"
+    id="resultado"
+    role="region"
+    aria-live="polite"
+    aria-label="Resultado"
+  ></div>
+
+  <section class="secao" aria-labelledby="excecoes">
+    <h2 id="excecoes">Situações que mudam a resposta</h2>
+    <Excecoes />
+  </section>
+
+  <div class="aviso">
+    <AvisoJuridico />
+  </div>
+
+  <section class="secao" aria-labelledby="exemplo">
+    <h2 id="exemplo">Exemplo resolvido</h2>
+    <p>
+      A pessoa reclamou em 02/11/2026 e entregou o aparelho à assistência em 10/11/2026. Em
+      05/12/2026, ele ainda não tinha voltado. As duas contas ficam assim:
+    </p>
+    <Resultado visao={exemploConserto} />
+  </section>
+
+  <section class="secao" aria-labelledby="de-quando">
+    <h2 id="de-quando">De quando conto os 30 dias?</h2>
+    <p>
+      A lei não detalha o dia inicial. O <Fonte codigo="idecPrazos">Idec</Fonte> fala em 30 dias a
+      partir da reclamação. Em dois casos de defeito que voltou, o STJ contou desde a primeira
+      manifestação do defeito (<Fonte codigo="stj30">REsp 1.684.132</Fonte> e{' '}
+      <Fonte codigo="stj2024">REsp 2.101.225</Fonte>).
+    </p>
+    <p>
+      Aqui usamos a primeira reclamação que você consegue provar. Se a entrada na assistência foi em
+      outro dia, mostramos também a conta a partir dela.
+    </p>
+    <p>
+      Para contar sem a ferramenta, some 30 dias corridos à data inicial. O primeiro dia não entra
+      na conta. Sábado, domingo e feriado entram.
+    </p>
+  </section>
+
+  <section class="secao" aria-labelledby="recomeca">
+    <h2 id="recomeca">O prazo recomeça se o defeito volta?</h2>
+    <p>
+      Nesses mesmos casos, o <Fonte codigo="stj30">STJ</Fonte> decidiu que não: para o mesmo
+      defeito, a conta é corrida e não para nem recomeça a cada conserto. Guarde a ordem de serviço
+      de cada visita. O <Fonte codigo="proconEs">Procon do Espírito Santo</Fonte> orienta que ela
+      traga seus dados, a data de entrada e o problema relatado.
+    </p>
+  </section>
+
+  <section class="secao" aria-labelledby="depois">
+    <h2 id="depois">O que a lei prevê depois do prazo</h2>
+    <p>
+      Se o defeito não for resolvido no prazo, o consumidor pode escolher uma destas alternativas (
+      <Fonte codigo="cdc">CDC, art. 18, § 1º</Fonte>):
+    </p>
+    <ul>
+      <li>outro produto da mesma espécie, em perfeitas condições;</li>
+      <li>o dinheiro de volta, corrigido, sem prejuízo de eventuais perdas e danos;</li>
+      <li>abatimento proporcional do preço.</li>
+    </ul>
+    <p>
+      O <Fonte codigo="stj2024">STJ aplicou essa regra em um caso noticiado em 2024</Fonte>. O
+      resultado de cada pedido depende dos fatos, das provas e das situações listadas acima.
+    </p>
+  </section>
+
+  <Links
+    links={[
+      { pagina: PAGINAS.mensagem, texto: 'Montar a mensagem de conserto atrasado' },
+      { pagina: PAGINAS.garantiaNegada, texto: 'A empresa negou a garantia' },
+      { pagina: PAGINAS.comoAcionar, texto: 'Como acionar a garantia, passo a passo' },
+    ]}
+  />
+
+  <Fontes
+    codigos={[
+      'cdc',
+      'stj30',
+      'stj2024',
+      'stjReparo',
+      'stjCelular',
+      'idecPrazos',
+      'idecDefeito',
+      'proconEs',
+    ]}
+  />
+</Interna>
+
+<script>
+  import { CAMPOS_CONSERTO, montarConserto } from '../ferramentas/conserto';
+  import { ligarPaginaDeConta } from '../ferramentas/paginaConta';
+
+  ligarPaginaDeConta(CAMPOS_CONSERTO, (valores, { data }) => montarConserto(valores, data));
+</script>

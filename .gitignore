@@ -1,0 +1,28 @@
+node_modules/
+dist/
+build/
+coverage/
+.expo/
+.astro/
+.eslintcache
+*.tsbuildinfo
+expo-env.d.ts
+
+# Projetos nativos são gerados pelo Expo (prebuild).
+apps/mobile/ios/
+apps/mobile/android/
+
+# Segredos e assinaturas nunca entram no repositório.
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+
+.DS_Store
+*.log
+.idea/
+.vscode/

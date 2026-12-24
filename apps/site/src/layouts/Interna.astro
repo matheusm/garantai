@@ -1,0 +1,52 @@
+---
+/** Páginas 2 a 12: trilha, H1 na faixa amarela e coluna de leitura. */
+import Trilha from '../componentes/Trilha.astro';
+import { dadosDaTrilha, type DadoEstruturado } from '../lib/dadosEstruturados';
+import type { ImagemSocial } from '../lib/imagens';
+import type { Pagina } from '../lib/paginas';
+import Base from './Base.astro';
+
+interface Props {
+  pagina: Pagina;
+  tipo?: 'website' | 'article';
+  imagem?: ImagemSocial;
+  dados?: readonly DadoEstruturado[];
+}
+
+const { pagina, tipo = 'website', imagem, dados = [] } = Astro.props;
+---
+
+<Base
+  pagina={pagina}
+  tipo={tipo}
+  dados={[dadosDaTrilha(pagina), ...dados]}
+  {...(imagem && { imagem })}
+>
+  <slot name="head" slot="head" />
+  <div class="faixa-amarela">
+    <div class="conteudo leitura topo">
+      <Trilha pagina={pagina} />
+      <h1>{pagina.h1}</h1>
+    </div>
+  </div>
+  <div class="conteudo leitura corpo">
+    <slot />
+  </div>
+</Base>
+
+<style>
+  .topo {
+    padding-bottom: 32px;
+  }
+
+  h1 {
+    font: var(--texto-section-title);
+    font-size: min(clamp(2.25rem, 6vw, 3.25rem), 12vw);
+    line-height: 1.05;
+    letter-spacing: var(--espacamento-section-title);
+  }
+
+  .corpo {
+    padding-block: 40px 64px;
+  }
+</style>

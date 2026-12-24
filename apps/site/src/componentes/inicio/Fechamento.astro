@@ -1,0 +1,48 @@
+---
+import { PAGINAS } from '../../lib/paginas';
+import Acoes from './Acoes.astro';
+---
+
+<section class="faixa-tinta">
+  <div class="conteudo fechamento">
+    <h2>Suas notas ficam no seu aparelho.</h2>
+    <Acoes
+      sobreTinta
+      alternativa={{ rotulo: 'Entender a privacidade', href: PAGINAS.privacidade.caminho }}
+    />
+  </div>
+</section>
+
+<style>
+  .fechamento {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+    padding-block: 64px;
+  }
+
+  h2 {
+    max-width: 760px;
+    font: var(--texto-closing-title);
+    font-size: min(2.25rem, 12vw);
+    line-height: calc(40 / 36);
+    letter-spacing: var(--espacamento-closing-title);
+  }
+
+  @media (min-width: 48em) {
+    .fechamento {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--espaco-site-hero-gap);
+      padding-block: var(--espaco-site-closing-block);
+    }
+  }
+
+  @media (min-width: 75em) {
+    h2 {
+      font: var(--texto-closing-title);
+    }
+  }
+</style>

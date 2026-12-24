@@ -1,0 +1,57 @@
+name: Testei no meu estado
+description: Conte se a página da Sefaz do seu estado abre a nota pelo QR Code.
+title: 'Sefaz: teste em '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Este relato é público
+
+        Teste com uma nota sua e conte **só o resultado**.
+        **Não envie QR Code, chave de acesso, foto, captura nem CPF.** Eles identificam a sua compra.
+  - type: input
+    id: estado
+    attributes:
+      label: Estado
+    validations:
+      required: true
+  - type: input
+    id: data
+    attributes:
+      label: Data do teste
+    validations:
+      required: true
+  - type: dropdown
+    id: navegador
+    attributes:
+      label: O que apareceu ao abrir o QR Code no navegador do celular?
+      options:
+        - A nota abriu direto
+        - Pediu captcha
+        - Pediu login
+        - Deu erro ou foi bloqueado
+    validations:
+      required: true
+  - type: dropdown
+    id: app
+    attributes:
+      label: E no app?
+      options:
+        - Não testei no app
+        - Leu a nota
+        - Mostrou erro
+        - O estado ainda não é atendido
+    validations:
+      required: true
+  - type: textarea
+    id: detalhes
+    attributes:
+      label: Detalhes
+      description: Mensagem de erro, modelo do celular, versão do QR Code (o número depois da primeira barra vertical).
+  - type: checkboxes
+    id: privacidade
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: Conferi o texto. Não há QR Code, nota, CPF nem chave de acesso.
+          required: true

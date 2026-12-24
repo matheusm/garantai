@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import { PAGINAS } from '../lib/paginas';
+
+const pagina = {
+  caminho: '/404/',
+  titulo: 'Página não encontrada',
+  descricao: 'O endereço não existe ou mudou. Veja as ferramentas do site.',
+};
+---
+
+<Base pagina={pagina} indexar={false}>
+  <div class="conteudo leitura">
+    <h1>Não achamos esta página</h1>
+    <p>O endereço pode ter mudado. Talvez uma destas ajude:</p>
+    <ul>
+      {[PAGINAS.calculadora, PAGINAS.conserto, PAGINAS.mensagem, PAGINAS.inicio].map((p) => (
+        <li>
+          <a href={p.caminho}>{p.rotulo}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .conteudo {
+    padding-block: 64px;
+  }
+
+  h1 {
+    font: var(--texto-section-title);
+    font-size: min(3.25rem, 17vw);
+    line-height: calc(54 / 52);
+    margin-bottom: 16px;
+  }
+
+  li {
+    padding-block: 8px;
+  }
+</style>

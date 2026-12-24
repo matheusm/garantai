@@ -1,0 +1,67 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { PAGINAS } from '../../lib/paginas';
+import { dataDaConsulta, dataDaRevisao } from './datas';
+
+type Props = Pick<CollectionEntry<'guias'>['data'], 'fontes' | 'revisadoEm'>;
+
+const { fontes, revisadoEm } = Astro.props;
+---
+
+<section aria-labelledby="fontes">
+  <h2 id="fontes">Fontes</h2>
+  <ul>
+    {fontes.map(({ nome, url, consultadaEm }) => (
+      <li>
+        <a href={url}>{nome}</a>
+        <span>Consultada em {dataDaConsulta(consultadaEm)}</span>
+      </li>
+    ))}
+  </ul>
+  <p>
+    Texto conferido com as fontes em{' '}
+    <time datetime={revisadoEm.toISOString()}>{dataDaRevisao(revisadoEm)}</time>. Ainda não passou
+    por revisão de advogado. <a href={PAGINAS.sobre.caminho}>Veja como os textos são feitos</a>.
+  </p>
+</section>
+
+<style>
+  section {
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: var(--divisoria);
+  }
+
+  h2 {
+    font: var(--texto-feature-title);
+  }
+
+  ul {
+    margin: 8px 0 24px;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding-block: var(--espaco-text-stack-gap);
+    font: var(--texto-note);
+  }
+
+  li a {
+    display: flex;
+    align-items: center;
+    min-height: var(--toque-minimo);
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+
+  span,
+  p {
+    color: var(--cor-text-muted);
+  }
+
+  p {
+    margin-bottom: 24px;
+    font: var(--texto-note);
+  }
+</style>

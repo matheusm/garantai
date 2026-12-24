@@ -1,0 +1,50 @@
+---
+import { Font } from 'astro:assets';
+import Menu from '../componentes/Menu.astro';
+import Rodape from '../componentes/Rodape.astro';
+import Seo from '../componentes/Seo.astro';
+import '../estilos/global.css';
+import type { DadoEstruturado } from '../lib/dadosEstruturados';
+import { IMAGEM_PADRAO, type ImagemSocial } from '../lib/imagens';
+import type { Pagina } from '../lib/paginas';
+
+interface Props {
+  pagina: Pick<Pagina, 'caminho' | 'titulo' | 'descricao'>;
+  tipo?: 'website' | 'article';
+  imagem?: ImagemSocial;
+  dados?: readonly DadoEstruturado[];
+  indexar?: boolean;
+}
+
+const { pagina, tipo = 'website', imagem, dados, indexar = true } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Seo
+      caminho={pagina.caminho}
+      titulo={pagina.titulo}
+      descricao={pagina.descricao}
+      tipo={tipo}
+      imagem={imagem ?? IMAGEM_PADRAO ?? undefined}
+      dados={dados}
+      indexar={indexar}
+    />
+    <Font cssVariable="--fonte-archivo" preload />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">
+      Pular para o conteúdo
+    </a>
+    <Menu />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Rodape />
+  </body>
+</html>

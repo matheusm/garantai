@@ -1,0 +1,26 @@
+---
+/** Resultado de exemplo, pronto no HTML. Mesma marcação de resultado.ts: se mudar uma, mude a outra. */
+import type { Visao } from './visao';
+
+interface Props {
+  visao: Visao;
+}
+
+const { linhas, notas } = Astro.props.visao;
+---
+
+<div class="resultado-faixa">
+  {linhas.map(({ rotulo, destaque, situacao, detalhe }) => (
+    <div class="resultado-linha">
+      <p class="resultado-rotulo">{rotulo}</p>
+      <p class="resultado-destaque">{destaque}</p>
+      <p class="resultado-situacao">{situacao}</p>
+      <p class="resultado-detalhe">{detalhe}</p>
+    </div>
+  ))}
+</div>
+<div class="resultado-notas">
+  {notas.map((nota) => (
+    <p class="resultado-nota">{nota}</p>
+  ))}
+</div>

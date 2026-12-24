@@ -1,0 +1,41 @@
+---
+import { marca } from '@app/marca';
+---
+
+<header class="faixa-amarela">
+  <nav class="conteudo" aria-label="Principal">
+    <a class="nome" href="/">
+      {marca.nome}
+    </a>
+    {marca.repositorio !== null && (
+      <a class="acao" href={marca.repositorio}>
+        Ver no GitHub
+      </a>
+    )}
+  </nav>
+</header>
+
+<style>
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 20px;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--toque-minimo);
+  }
+
+  .nome {
+    font: var(--texto-wordmark);
+    letter-spacing: var(--espacamento-wordmark);
+    text-decoration: none;
+  }
+
+  .acao {
+    font: var(--texto-action);
+  }
+</style>

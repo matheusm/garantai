@@ -1,0 +1,12 @@
+---
+/** Link para a fonte no meio do texto, ao lado do que ela sustenta. */
+import { FONTES, type CodigoFonte } from './fontes';
+
+interface Props {
+  codigo: CodigoFonte;
+}
+---
+
+<a href={FONTES[Astro.props.codigo].url}>
+  <slot />
+</a>

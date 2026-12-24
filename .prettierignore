@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+.expo
+.astro
+pnpm-lock.yaml
+expo-env.d.ts
+docs
+*.md
+apps/mobile/ios
+apps/mobile/android
+packages/marca/src/tokens.json

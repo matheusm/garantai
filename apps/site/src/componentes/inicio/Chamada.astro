@@ -1,0 +1,94 @@
+---
+import { marca } from '@app/marca';
+import { PAGINAS } from '../../lib/paginas';
+import Acoes from './Acoes.astro';
+import { appPublicado } from './acoes';
+import Telefone from './Telefone.astro';
+
+interface Props {
+  /** Âncora da seção de ferramentas. */
+  ferramentas: string;
+}
+
+const { ferramentas } = Astro.props;
+---
+
+<div class="faixa-amarela">
+  <div class="conteudo chamada">
+    <div class="texto">
+      <h1>{PAGINAS.inicio.h1}</h1>
+      <p class="apoio">
+        Guarde a nota no dia da compra. Se o aparelho falhar, você envia tudo para a assistência e
+        sabe qual é o próximo passo.
+      </p>
+      <Acoes alternativa={{ rotulo: 'Ver ferramentas grátis', href: `#${ferramentas}` }} />
+      <p class="nota">
+        {!appPublicado(marca) && 'O app ainda está em construção. '}
+        Grátis, de código aberto e sem conta.
+      </p>
+    </div>
+    <Telefone />
+  </div>
+</div>
+
+<style>
+  .chamada {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding-top: 24px;
+  }
+
+  .texto {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  h1 {
+    font: var(--texto-display);
+    font-size: min(clamp(2.5rem, 12vw, 3.5rem), 15vw);
+    line-height: 0.98;
+    letter-spacing: var(--espacamento-display);
+  }
+
+  .apoio {
+    max-width: 560px;
+    font: var(--texto-lead);
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+
+  .nota {
+    font: var(--texto-note);
+  }
+
+  @media (min-width: 48em) {
+    .chamada {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--espaco-site-hero-gap);
+      min-height: 600px;
+      padding-top: 40px;
+    }
+
+    .texto {
+      gap: 28px;
+      padding-block: 32px 56px;
+    }
+
+    h1 {
+      font-size: clamp(3.5rem, 6.4vw, 5.75rem);
+    }
+
+    .apoio {
+      font: var(--texto-lead);
+    }
+  }
+
+  @media (min-width: 75em) {
+    .chamada {
+      min-height: 720px;
+      padding-top: var(--espaco-site-hero-top);
+    }
+  }
+</style>

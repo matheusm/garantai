@@ -1,0 +1,43 @@
+---
+import { marca } from '@app/marca';
+import { serializar, urlAbsoluta, type DadoEstruturado } from '../lib/dadosEstruturados';
+import type { ImagemSocial } from '../lib/imagens';
+
+interface Props {
+  caminho: string;
+  titulo: string;
+  descricao: string;
+  tipo?: 'website' | 'article';
+  /** Sem imagem, a marcação não sai. */
+  imagem?: ImagemSocial | undefined;
+  dados?: readonly DadoEstruturado[] | undefined;
+  indexar?: boolean;
+}
+
+const { caminho, titulo, descricao, tipo = 'website', imagem, dados = [] } = Astro.props;
+const { indexar = true } = Astro.props;
+const canonica = urlAbsoluta(caminho);
+---
+
+<title>{titulo}</title>
+<meta name="description" content={descricao} />
+{indexar && <link rel="canonical" href={canonica} />}
+{(!indexar || marca.provisorio) && <meta name="robots" content="noindex" />}
+<meta property="og:type" content={tipo} />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:site_name" content={marca.nome} />
+<meta property="og:title" content={titulo} />
+<meta property="og:description" content={descricao} />
+<meta property="og:url" content={canonica} />
+{imagem && (
+  <>
+    <meta property="og:image" content={urlAbsoluta(imagem.caminho)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imagem.alt} />
+  </>
+)}
+<meta name="twitter:card" content={imagem ? 'summary_large_image' : 'summary'} />
+{dados.map((dado) => (
+  <script is:inline type="application/ld+json" set:html={serializar(dado)} />
+))}

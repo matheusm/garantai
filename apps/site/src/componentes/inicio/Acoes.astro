@@ -1,0 +1,75 @@
+---
+/** Botões do app. Se nenhum endereço existir, usa a ação do próprio site. */
+import { marca } from '@app/marca';
+import { acoesDoApp, type Acao } from './acoes';
+
+interface Props {
+  alternativa: Acao;
+  sobreTinta?: boolean;
+}
+
+const { alternativa, sobreTinta = false } = Astro.props;
+const doApp = acoesDoApp(marca);
+const acoes = doApp.length > 0 ? doApp : [alternativa];
+---
+
+<div class:list={['acoes', { 'sobre-tinta': sobreTinta }]}>
+  {acoes.map(({ rotulo, href }) => (
+    <a href={href}>{rotulo}</a>
+  ))}
+</div>
+
+<style>
+  .acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-button-gap);
+    width: 100%;
+    max-width: 580px;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--altura-controle);
+    padding: 12px 26px;
+    border-radius: var(--raio-control);
+    background: var(--cor-action-primary);
+    color: var(--cor-action-primary-text);
+    font: var(--texto-action);
+    text-align: center;
+    text-decoration: none;
+  }
+
+  a:active {
+    background: var(--cor-action-primary-pressed);
+  }
+
+  .sobre-tinta {
+    width: auto;
+  }
+
+  .sobre-tinta a {
+    padding-inline: 28px;
+    background: var(--cor-action-on-inverse);
+    color: var(--cor-action-on-inverse-text);
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+
+  @media (max-width: 47.9375em) {
+    .sobre-tinta {
+      width: 100%;
+    }
+
+    a {
+      width: 100%;
+    }
+  }
+</style>

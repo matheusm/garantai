@@ -1,0 +1,56 @@
+---
+import type { ApoioDoGuia } from './apoio';
+
+interface Props {
+  apoio: ApoioDoGuia;
+}
+
+const { ferramenta, convite } = Astro.props.apoio;
+---
+
+<section aria-labelledby="proximo-passo">
+  <h2 id="proximo-passo">Próximo passo</h2>
+  <p>{convite}</p>
+  <a href={ferramenta.caminho}>{ferramenta.rotulo}</a>
+</section>
+
+<style>
+  section {
+    display: grid;
+    gap: var(--espaco-text-stack-gap);
+    margin-top: 32px;
+    padding: 24px;
+    background: var(--cor-background-highlight);
+    color: var(--cor-text-on-highlight);
+  }
+
+  h2 {
+    font: var(--texto-feature-title);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: start;
+    min-height: var(--altura-controle);
+    margin-top: 8px;
+    padding: 12px 26px;
+    border-radius: var(--raio-control);
+    background: var(--cor-action-primary);
+    color: var(--cor-action-primary-text);
+    font: var(--texto-action);
+    text-align: center;
+    text-decoration: none;
+  }
+
+  a:active {
+    background: var(--cor-action-primary-pressed);
+  }
+
+  @media (max-width: 47.9375em) {
+    a {
+      justify-self: stretch;
+    }
+  }
+</style>

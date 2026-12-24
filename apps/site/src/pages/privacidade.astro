@@ -1,0 +1,164 @@
+---
+import { marca } from '@app/marca';
+import Provedor from '../componentes/guia/Provedor.astro';
+import { PROVEDORES } from '../componentes/guia/provedores';
+import Texto from '../componentes/guia/Texto.astro';
+import Interna from '../layouts/Interna.astro';
+import { PAGINAS } from '../lib/paginas';
+---
+
+<Interna pagina={PAGINAS.privacidade}>
+  <p class="resumo">
+    O {marca.nome} não tem conta, servidor próprio nem anúncio, e quem mantém o projeto não recebe
+    dados de uso. O que você guarda fica no seu celular. Há saídas possíveis: a cópia de segurança
+    do sistema, a consulta de nota, o que você mesmo enviar e, no Android, dados técnicos que a
+    biblioteca de leitura da câmera manda ao Google.
+  </p>
+  <Texto>
+    <h2>O que o app guarda no aparelho</h2>
+    <ul>
+      <li>as compras, os produtos, os prazos e os dados de conserto que você registra;</li>
+      <li>as fotos, os PDFs e outros arquivos de nota que você adiciona;</li>
+      <li>as chaves de provedor, se você cadastrar alguma, no armazenamento seguro do sistema.</li>
+    </ul>
+    <p>
+      A foto é guardada como veio da câmera ou da galeria. Ela pode levar junto o local e a hora em
+      que foi feita, e isso acompanha a foto quando você a envia ou exporta.
+    </p>
+    <p>Quem mantém o projeto não recebe nada disso.</p>
+
+    <h2>Cópia de segurança do celular</h2>
+    <p>
+      <strong>Android:</strong> com o backup do aparelho ligado, o sistema pode copiar as compras e
+      os prazos para a sua conta Google. As fotos e os arquivos das notas e as chaves de provedor
+      ficam fora dessa cópia.
+    </p>
+    <p>
+      <strong>iPhone:</strong> os dados do app podem entrar no backup do iCloud ou do computador, se
+      você usa algum deles.
+    </p>
+    <p>
+      Quem controla essas cópias é você, nos ajustes do sistema: veja a ajuda do{' '}
+      <a href="https://support.google.com/android/answer/2819582?hl=pt-BR">Google</a> e da{' '}
+      <a href="https://support.apple.com/pt-br/108770">Apple</a>. Não conte só com elas para
+      recuperar suas notas, porque podem não incluir tudo. Para ter uma cópia sua, exporte os dados
+      pelo app.
+    </p>
+
+    <h2>Consulta de nota na Sefaz</h2>
+    <p>
+      Só vale para cupom (NFC-e) de Alagoas e só acontece quando você toca no botão. O endereço do
+      QR Code ou o código da nota vai para o site da Secretaria da Fazenda do estado, que também
+      pode ver dados da conexão, como o endereço IP. A página da nota pode mostrar CPF, nome e
+      endereço de quem comprou. O app descarta esses dados e guarda só loja, data, itens e valor.
+    </p>
+
+    <h2>Consulta de nota em um provedor</h2>
+    <p>
+      É opcional. O app funciona sem isso, com preenchimento à mão. A consulta usa uma chave que
+      você contrata com o provedor e só acontece quando você toca no botão. O botão que testa a
+      chave também a envia ao provedor, sem mandar nota.
+    </p>
+    <p>
+      Ao receber o pedido, o provedor também pode ver dados da conexão, como o endereço IP. Depois
+      do envio, valem as regras da empresa. As informações abaixo foram lidas nos sites delas em 24
+      de dezembro de 2026 e podem mudar.
+    </p>
+    {PROVEDORES.map((provedor) => (
+      <Provedor provedor={provedor} />
+    ))}
+
+    <h2>Câmera no Android</h2>
+    <p>
+      No Android, o leitor de código e o scanner de documentos usam o ML Kit, uma biblioteca do
+      Google. Pelos <a href="https://developers.google.com/ml-kit/terms">termos do ML Kit</a>, a
+      leitura acontece no aparelho, e nem a imagem nem o que foi lido vai para o Google.
+    </p>
+    <p>
+      A biblioteca envia ao Google dados técnicos de uso, como modelo do aparelho, versão do sistema
+      e do app, identificadores do aparelho ou da instalação, desempenho e códigos de erro. A lista
+      está na{' '}
+      <a href="https://developers.google.com/ml-kit/android-data-disclosure">página do Google</a>,
+      lida em 24 de dezembro de 2026. O app não tem um ajuste para desligar esse envio.
+    </p>
+
+    <h2>Quando você envia ou exporta</h2>
+    <p>
+      Para mandar a nota à assistência ou exportar seus dados, o app abre o menu do celular e você
+      escolhe o destino. O arquivo exportado é um ZIP sem senha, com suas compras e notas. As chaves
+      de provedor não entram nele. Guarde esse arquivo em um lugar seu.
+    </p>
+
+    <h2>Permissões do celular</h2>
+    <ul>
+      <li>
+        <strong>Câmera:</strong> ler o código e fotografar a nota.
+      </li>
+      <li>
+        <strong>Fotos e arquivos:</strong> abrir só o que você escolher.
+      </li>
+      <li>
+        <strong>Avisos:</strong> lembrar do fim da garantia. Os avisos são criados no próprio
+        aparelho.
+      </li>
+    </ul>
+    <p>Você pode negar qualquer uma e preencher os dados à mão.</p>
+
+    <h2>Como apagar</h2>
+    <ul>
+      <li>
+        <strong>Uma compra:</strong> apague na tela do produto. Os arquivos dela saem do app junto.
+      </li>
+      <li>
+        <strong>Uma chave de provedor:</strong> use "Apagar chave" nos ajustes.
+      </li>
+      <li>
+        <strong>Tudo:</strong> apague as chaves e depois desinstale o app. No iPhone, uma chave pode
+        continuar guardada no sistema após a desinstalação, por isso apague antes.
+      </li>
+    </ul>
+    <p>
+      Isso não apaga cópias que já saíram do app: o backup do sistema, um ZIP exportado, uma nota
+      enviada ou o que um provedor guardou. Nesses casos, apague no lugar onde a cópia está ou peça
+      à empresa.
+    </p>
+
+    <h2>Este site</h2>
+    <p>
+      O site não usa cookies, contador de visitas, anúncio nem formulário de cadastro. O que você
+      digita nas ferramentas é calculado no seu navegador, não é enviado e some quando você fecha a
+      página.
+    </p>
+    <p>
+      Como em qualquer site, o serviço de hospedagem recebe o endereço IP e a página pedida para
+      poder responder, e pode manter registros técnicos. Os links para outros sites seguem as regras
+      de cada um.
+    </p>
+
+    <h2>Dúvida sobre privacidade</h2>
+    {marca.repositorio !== null ? (
+      <p>
+        Pergunte no <a href={`${marca.repositorio}/issues`}>repositório do projeto</a>. A conversa é
+        pública: não envie nota, CPF, código de nota nem chave de provedor.
+      </p>
+    ) : (
+      <p>
+        O canal será o repositório público, quando ele estiver no ar. Ele será aberto a todos: nunca
+        envie nota, CPF, código de nota nem chave de provedor.
+      </p>
+    )}
+
+    <h2>Mudanças nesta página</h2>
+    <p>
+      Este texto descreve o que o código faz em 24 de dezembro de 2026. Se o app mudar, a página
+      muda junto. Saiba mais <a href={PAGINAS.sobre.caminho}>sobre o projeto</a> ou volte ao{' '}
+      <a href={PAGINAS.inicio.caminho}>início</a>.
+    </p>
+  </Texto>
+</Interna>
+
+<style>
+  .resumo {
+    font: var(--texto-lead);
+  }
+</style>

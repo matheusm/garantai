@@ -1,0 +1,24 @@
+---
+import { EXCECOES_CONSERTO } from '@app/core';
+import { FONTES, type CodigoFonte } from './fontes';
+
+const FONTE: Readonly<Record<(typeof EXCECOES_CONSERTO)[number]['codigo'], CodigoFonte>> = {
+  'prazo-combinado': 'cdc',
+  'troca-de-pecas': 'cdc',
+  'produto-essencial': 'idecDefeito',
+  celular: 'stjCelular',
+  'consertado-depois': 'stjReparo',
+  'sem-produto-igual': 'cdc',
+};
+---
+
+<dl class="excecoes">
+  {EXCECOES_CONSERTO.map(({ codigo, titulo, texto, base }) => (
+    <div>
+      <dt>{titulo}</dt>
+      <dd>
+        {texto} <a href={FONTES[FONTE[codigo]].url}>{base}</a>
+      </dd>
+    </div>
+  ))}
+</dl>

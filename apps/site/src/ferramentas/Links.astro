@@ -1,0 +1,20 @@
+---
+import type { Pagina } from '../lib/paginas';
+
+interface Props {
+  links: readonly { pagina: Pagina; texto: string }[];
+}
+
+const { links } = Astro.props;
+---
+
+<nav class="secao" aria-labelledby="veja-tambem">
+  <h2 id="veja-tambem">Veja também</h2>
+  <ul class="links">
+    {links.map(({ pagina, texto }) => (
+      <li>
+        <a href={pagina.caminho}>{texto}</a>
+      </li>
+    ))}
+  </ul>
+</nav>

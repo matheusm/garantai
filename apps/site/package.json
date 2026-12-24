@@ -1,0 +1,30 @@
+{
+  "name": "@app/site",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check --minimumFailingSeverity warning",
+    "test": "vitest run",
+    "tokens": "vitest run src/lib/lib.test.ts --update",
+    "imagens": "node src/componentes/inicio/imagens/gerar.ts"
+  },
+  "dependencies": {
+    "@app/core": "workspace:*",
+    "@app/marca": "workspace:*",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/archivo": "^5.0.0",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

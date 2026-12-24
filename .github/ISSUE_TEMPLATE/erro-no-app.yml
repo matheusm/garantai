@@ -1,0 +1,57 @@
+name: Erro no app
+description: Algo no app falhou ou mostrou o dado errado.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Este relato é público
+
+        **Não publique nota, CPF, chave de acesso ou chave de API.** Isso vale para texto, foto e captura de tela.
+        O QR Code e o código de 44 posições da nota também contam. Cubra tudo antes de enviar.
+  - type: textarea
+    id: aconteceu
+    attributes:
+      label: O que aconteceu?
+      description: Conte também o que você esperava.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como repetir
+      description: Um passo por linha. Use dados inventados.
+    validations:
+      required: true
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Sistema
+      options:
+        - Android
+        - iPhone
+    validations:
+      required: true
+  - type: input
+    id: aparelho
+    attributes:
+      label: Aparelho e versão do sistema
+      description: Por exemplo, marca, modelo e número da versão.
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do app
+      description: Aparece em Ajustes, Sobre. Se você rodou pelo código, diga o commit.
+  - type: textarea
+    id: imagem
+    attributes:
+      label: Captura de tela
+      description: Só com os dados cobertos.
+  - type: checkboxes
+    id: privacidade
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: Conferi o texto e as imagens. Não há nota, CPF, chave de acesso nem chave de API.
+          required: true

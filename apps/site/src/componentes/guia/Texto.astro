@@ -1,0 +1,54 @@
+---
+/** Texto corrido vindo do Markdown ou escrito na página. */
+---
+
+<div class="texto">
+  <slot />
+</div>
+
+<style>
+  .texto {
+    overflow-wrap: break-word;
+  }
+
+  .texto :global(h2) {
+    margin-block: 40px 16px;
+    padding-top: 40px;
+    border-top: var(--divisoria);
+    font: var(--texto-feature-title);
+  }
+
+  .texto :global(h3) {
+    margin-block: 28px 8px;
+    font: var(--texto-feature-body);
+    font-weight: 700;
+  }
+
+  .texto :global(p),
+  .texto :global(ul),
+  .texto :global(ol) {
+    margin-block: 0 16px;
+  }
+
+  .texto :global(ul),
+  .texto :global(ol) {
+    padding-inline-start: 24px;
+  }
+
+  .texto :global(li + li) {
+    margin-top: 8px;
+  }
+
+  .texto :global(li::marker) {
+    font-weight: 700;
+  }
+
+  .texto :global(strong) {
+    font-weight: 700;
+  }
+
+  .texto :global(a) {
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+</style>

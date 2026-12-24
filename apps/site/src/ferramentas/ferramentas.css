@@ -1,0 +1,268 @@
+/* Usado pelas três páginas de ferramenta. Global porque o resultado é criado no navegador. */
+.ferramenta [hidden],
+.pronta[hidden] {
+  display: none;
+}
+
+.secao {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: var(--divisoria);
+}
+
+.ferramenta h2,
+.secao h2 {
+  font: var(--texto-feature-title);
+}
+
+.secao h3 {
+  margin-top: 24px;
+  font: var(--texto-action);
+}
+
+.secao p,
+.secao ul,
+.secao ol {
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+.secao ul,
+.secao ol {
+  padding-left: 24px;
+}
+
+.secao li {
+  padding-block: 4px;
+}
+
+.secao .links {
+  padding-left: 0;
+  list-style: none;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toque-minimo);
+}
+
+.secao a,
+.secao dd {
+  overflow-wrap: anywhere;
+}
+
+.ferramenta {
+  display: grid;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.grupo {
+  display: grid;
+  gap: 24px;
+}
+
+.campo {
+  display: grid;
+  gap: var(--espaco-text-stack-gap);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.campo > label,
+.campo legend,
+.rotulo {
+  padding: 0;
+  font: var(--texto-action);
+}
+
+.campo legend {
+  margin-bottom: var(--espaco-text-stack-gap);
+}
+
+.ajuda,
+.opcional {
+  color: var(--cor-text-muted);
+  font: var(--texto-note);
+}
+
+.erro {
+  color: var(--cor-text-danger);
+  font: var(--texto-note);
+}
+
+.campo input[type='text'],
+.campo textarea,
+.pronta textarea {
+  width: 100%;
+  min-height: var(--altura-controle);
+  padding: 12px 16px;
+  border: var(--borda-controle) solid var(--cor-control-border);
+  border-radius: var(--raio-control);
+  background: var(--cor-input-background);
+  color: var(--cor-text);
+  font: var(--texto-input);
+}
+
+.campo textarea,
+.pronta textarea {
+  resize: vertical;
+}
+
+.campo input::placeholder {
+  color: var(--cor-input-placeholder);
+  opacity: 1;
+}
+
+.campo [aria-invalid='true'] {
+  border-color: var(--cor-text-danger);
+}
+
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-option-gap);
+}
+
+.opcao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-option-gap);
+  min-height: var(--altura-controle);
+  padding: 12px 16px;
+  border: var(--borda-controle) solid var(--cor-control-border);
+  border-radius: var(--raio-control);
+  font: var(--texto-action);
+  cursor: pointer;
+}
+
+.opcao input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--cor-action-on-inverse);
+}
+
+.opcao:has(:checked) {
+  border-color: var(--cor-control-selected);
+  background: var(--cor-control-selected);
+  color: var(--cor-control-selected-text);
+}
+
+.opcao:has(:focus-visible) {
+  outline: var(--foco-largura) solid var(--cor-focus-ring);
+  outline-offset: var(--foco-afastamento);
+}
+
+.opcao input:focus-visible {
+  outline: none;
+}
+
+.botao {
+  min-height: var(--altura-controle);
+  padding: 12px 24px;
+  border: 0;
+  border-radius: var(--raio-control);
+  background: var(--cor-action-primary);
+  color: var(--cor-action-primary-text);
+  font: var(--texto-action);
+  cursor: pointer;
+}
+
+.botao:active {
+  background: var(--cor-action-primary-pressed);
+}
+
+.botao:disabled {
+  background: var(--cor-action-disabled-background);
+  color: var(--cor-action-disabled-text);
+  cursor: default;
+}
+
+.resultado,
+#estado {
+  scroll-margin-block: 24px;
+}
+
+.resultado-faixa {
+  margin-top: 24px;
+  padding-inline: 24px;
+  background: var(--cor-background-highlight);
+  color: var(--cor-text-on-highlight);
+}
+
+.resultado-linha {
+  padding-block: 24px;
+}
+
+.resultado-linha + .resultado-linha {
+  border-top: 1px dashed var(--cor-text-on-highlight);
+}
+
+.resultado-faixa .resultado-linha p {
+  margin: 0;
+}
+
+.resultado-rotulo,
+.resultado-situacao {
+  font: var(--texto-action);
+}
+
+.resultado-faixa .resultado-destaque {
+  margin-block: 4px;
+  font: var(--texto-section-title);
+  font-size: min(clamp(2.25rem, 10vw, 3.25rem), 13vw);
+  letter-spacing: var(--espacamento-section-title);
+  font-variant-numeric: tabular-nums;
+}
+
+.resultado-detalhe {
+  font: var(--texto-note);
+}
+
+.resultado-nota {
+  margin-top: 16px;
+}
+
+.excecoes {
+  margin: 0;
+}
+
+.excecoes > div {
+  margin-top: 20px;
+}
+
+.excecoes dt {
+  font: var(--texto-action);
+}
+
+.excecoes dd {
+  margin: 4px 0 0;
+}
+
+.aviso {
+  margin-top: 40px;
+}
+
+/* O aviso já termina com uma divisória. */
+.aviso + .secao {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.pronta {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.modelo-pronto {
+  margin: 12px 0 0;
+  padding: 24px;
+  background: var(--cor-background-highlight);
+  color: var(--cor-text-on-highlight);
+}

@@ -1,0 +1,113 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--cor-background);
+  color: var(--cor-text);
+  font: var(--texto-feature-body);
+  /* Com a letra do navegador ampliada, uma palavra longa pode passar da largura do celular. */
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: var(--foco-largura) solid var(--cor-focus-ring);
+  outline-offset: var(--foco-afastamento);
+}
+
+/* Largura máxima de 1280 e lateral de 24, 40 ou 80 conforme a tela. */
+.conteudo {
+  width: 100%;
+  max-width: calc(1280px + 2 * var(--lateral));
+  margin-inline: auto;
+  padding-inline: var(--lateral);
+  --lateral: 24px;
+}
+
+/* Texto corrido: uma coluna de até 680. */
+.leitura {
+  max-width: calc(680px + 2 * var(--lateral));
+}
+
+.faixa-amarela {
+  background: var(--cor-background-highlight);
+}
+
+.faixa-tinta {
+  background: var(--cor-background-inverse);
+  color: var(--cor-text-on-inverse);
+}
+
+.faixa-tinta :focus-visible {
+  outline-color: var(--cor-focus-ring-on-inverse);
+}
+
+.pular {
+  position: absolute;
+  left: -9999px;
+}
+
+.pular:focus {
+  left: 16px;
+  top: 16px;
+  z-index: 1;
+  padding: 12px 16px;
+  background: var(--cor-background);
+}
+
+@media (min-width: 48em) {
+  .conteudo {
+    --lateral: 40px;
+  }
+}
+
+@media (min-width: 75em) {
+  .conteudo {
+    --lateral: 80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

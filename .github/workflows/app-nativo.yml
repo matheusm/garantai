@@ -1,0 +1,81 @@
+# NUNCA EXECUTADO até 24/12/2026. Na máquina de desenvolvimento só a geração dos projetos nativos
+# (expo prebuild) rodou, porque ela não tem Android SDK nem CocoaPods. Depois da primeira execução,
+# troque este aviso pela data e pelo resultado.
+#
+# Prova que o app compila em modo debug. Não assina, não publica e não testa em aparelho.
+# Para rodar: aba Actions, "App nativo", "Run workflow".
+name: App nativo (nunca executado)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  EXPO_NO_TELEMETRY: '1'
+
+defaults:
+  run:
+    working-directory: apps/mobile
+
+jobs:
+  android:
+    name: Android, debug
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: pnpm
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: pnpm install --frozen-lockfile
+      - name: Gerar o projeto Android
+        run: pnpm exec expo prebuild --platform android --no-install
+      # Uma arquitetura basta para saber se compila.
+      - name: Compilar
+        working-directory: apps/mobile/android
+        run: ./gradlew :app:assembleDebug --no-daemon -PreactNativeArchitectures=arm64-v8a
+
+  ios:
+    name: iOS, debug no simulador
+    # O SDK 58 do Expo pede Xcode 26.4 ou mais novo.
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: pnpm
+      - run: xcodebuild -version
+      - run: pnpm install --frozen-lockfile
+      - name: Gerar o projeto iOS
+        run: pnpm exec expo prebuild --platform ios --no-install
+      - name: Instalar os pods
+        working-directory: apps/mobile/ios
+        run: pod install
+      # O nome do projeto vem de packages/marca, por isso é descoberto aqui.
+      - name: Compilar
+        working-directory: apps/mobile/ios
+        run: |
+          projeto="$(basename ./*.xcworkspace .xcworkspace)"
+          xcodebuild build \
+            -workspace "$projeto.xcworkspace" \
+            -scheme "$projeto" \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            ARCHS=arm64 \
+            CODE_SIGNING_ALLOWED=NO

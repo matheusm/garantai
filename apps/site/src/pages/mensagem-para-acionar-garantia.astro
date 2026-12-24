@@ -1,0 +1,231 @@
+---
+import AvisoJuridico from '../componentes/AvisoJuridico.astro';
+import Campo from '../ferramentas/Campo.astro';
+import Escolha from '../ferramentas/Escolha.astro';
+import Excecoes from '../ferramentas/Excecoes.astro';
+import { exemplosMensagem } from '../ferramentas/exemplos';
+import Fonte from '../ferramentas/Fonte.astro';
+import Fontes from '../ferramentas/Fontes.astro';
+import Formulario from '../ferramentas/Formulario.astro';
+import Links from '../ferramentas/Links.astro';
+import { MODELOS_MENSAGEM, quandoMostrar } from '../ferramentas/mensagem';
+import Interna from '../layouts/Interna.astro';
+import { PAGINAS } from '../lib/paginas';
+---
+
+<Interna pagina={PAGINAS.mensagem}>
+  <p>
+    Escolha a situação, preencha o que souber e copie o texto. Campo vazio some da mensagem. O site
+    não envia nada: quem manda é você, no canal da empresa.
+  </p>
+
+  <Formulario titulo="Sua mensagem" botao="Montar mensagem">
+    <Escolha campo="modelo" rotulo="O que você precisa?" opcoes={MODELOS_MENSAGEM} />
+
+    <div data-quando="modelo=conserto-atrasado" hidden>
+      <h3 class="rotulo">Antes de cobrar, veja se o seu caso é uma exceção</h3>
+      <Excecoes />
+    </div>
+
+    <Campo
+      campo="destinatario"
+      rotulo="Para quem você vai mandar"
+      ajuda="Nome da loja, do fabricante ou da assistência."
+    />
+    <Campo
+      campo="produto"
+      rotulo="Produto"
+      obrigatorio
+      ajuda='Com o artigo, como "uma geladeira" ou "minha geladeira".'
+    />
+    <Campo
+      campo="dataReclamacao"
+      rotulo="Data da primeira reclamação"
+      tipo="data"
+      obrigatorio
+      ajuda="A primeira que você consegue provar."
+      quando={quandoMostrar('dataReclamacao')}
+    />
+    <div class="grupo" data-quando={quandoMostrar('combinado')} hidden>
+      <Escolha
+        campo="combinado"
+        rotulo="Você combinou outro prazo por escrito?"
+        opcoes={[
+          { valor: 'nao', rotulo: 'Não' },
+          { valor: 'sim', rotulo: 'Sim' },
+        ]}
+      />
+      <Campo
+        campo="prazoDias"
+        rotulo="Prazo combinado, em dias"
+        tipo="inteiro"
+        obrigatorio
+        ajuda="De 7 a 180 dias."
+        quando="combinado=sim"
+      />
+    </div>
+    <Campo
+      campo="dataRecusa"
+      rotulo="Data da recusa"
+      tipo="data"
+      quando={quandoMostrar('dataRecusa')}
+    />
+    <Campo campo="protocolo" rotulo="Protocolo" quando={quandoMostrar('protocolo')} />
+    <Escolha
+      campo="pedido"
+      rotulo="O que você quer pedir?"
+      ajuda="Troca, dinheiro de volta e abatimento são as alternativas do CDC, art. 18, § 1º."
+      opcoes={[
+        { valor: '', rotulo: 'Uma resposta por escrito' },
+        { valor: 'troca', rotulo: 'Troca por outro produto' },
+        { valor: 'dinheiro', rotulo: 'Dinheiro de volta' },
+        { valor: 'abatimento', rotulo: 'Abatimento no preço' },
+      ]}
+      quando={quandoMostrar('pedido')}
+    />
+    <Campo campo="modeloProduto" rotulo="Modelo" quando={quandoMostrar('modeloProduto')} visivel />
+    <Campo
+      campo="numeroSerie"
+      rotulo="Número de série"
+      quando={quandoMostrar('numeroSerie')}
+      visivel
+    />
+    <Campo
+      campo="dataCompra"
+      rotulo="Data da compra"
+      tipo="data"
+      quando={quandoMostrar('dataCompra')}
+      visivel
+    />
+    <Campo
+      campo="dataEntrega"
+      rotulo="Data de entrega"
+      tipo="data"
+      quando={quandoMostrar('dataEntrega')}
+      visivel
+    />
+    <Campo
+      campo="dataDefeito"
+      rotulo="Desde quando tem defeito"
+      tipo="data"
+      quando={quandoMostrar('dataDefeito')}
+      visivel
+    />
+    <Campo
+      campo="defeito"
+      rotulo="O que está acontecendo"
+      tipo="longo"
+      ajuda='Conte o que você vê, como "liga, mas não gela".'
+      quando={quandoMostrar('defeito')}
+      visivel
+    />
+    <Campo
+      campo="comprovante"
+      rotulo="Comprovante que você tem"
+      ajuda="Por exemplo, nota fiscal, fatura do cartão ou e-mail do pedido."
+      quando={quandoMostrar('comprovante')}
+      visivel
+    />
+    <Campo
+      campo="provaDaCompra"
+      rotulo="Como você pode comprovar a compra"
+      ajuda='Com o artigo, como "a fatura do cartão", "o extrato" ou "o e-mail do pedido".'
+      quando={quandoMostrar('provaDaCompra')}
+    />
+    <p class="ajuda">
+      Não coloque CPF, endereço nem número de cartão. Se a empresa pedir, envie só no canal oficial
+      dela.
+    </p>
+  </Formulario>
+
+  <div class="resultado">
+    <div aria-live="polite">
+      <p class="rotulo resultado-nota" id="estado"></p>
+      <p class="resultado-nota" id="aviso-prazo"></p>
+    </div>
+    <div class="pronta" id="pronta" hidden>
+      <label class="rotulo" for="mensagem">
+        Mensagem, que você pode editar
+      </label>
+      <textarea id="mensagem" rows="12" autocomplete="off"></textarea>
+      <button class="botao" id="copiar" type="button">
+        Copiar mensagem
+      </button>
+      <p class="ajuda" id="copia" role="status"></p>
+    </div>
+  </div>
+
+  <div class="aviso">
+    <AvisoJuridico />
+  </div>
+
+  <section class="secao" aria-labelledby="exemplos">
+    <h2 id="exemplos">Exemplos prontos</h2>
+    <p>Dá para copiar daqui e trocar os dados. As datas e o produto são inventados.</p>
+    {exemplosMensagem.map(({ titulo, texto }) => (
+      <>
+        <h3>{titulo}</h3>
+        <blockquote class="modelo-pronto">{texto}</blockquote>
+      </>
+    ))}
+    <p>
+      Antes de usar o modelo de conserto atrasado, veja no{' '}
+      <a href={PAGINAS.conserto.caminho}>contador do prazo de conserto</a> as situações em que os 30
+      dias não valem. O prazo e as alternativas estão no <Fonte codigo="cdc">CDC, art. 18</Fonte>.
+    </p>
+  </section>
+
+  <section class="secao" aria-labelledby="para-quem">
+    <h2 id="para-quem">Para quem mandar e o que incluir</h2>
+    <p>
+      A lei trata os fornecedores como responsáveis em conjunto pelo defeito do produto (
+      <Fonte codigo="cdc">CDC, art. 18</Fonte>), o que inclui loja e fabricante. Para a garantia do
+      fabricante, siga também o que diz o termo escrito (<Fonte codigo="cdc">CDC, art. 50</Fonte>).
+    </p>
+    <p>
+      Diga qual é o produto, o que ele apresenta, desde quando e o que você pede. Junte foto ou
+      vídeo do defeito, como sugere o <Fonte codigo="idecDefeito">Idec</Fonte>.
+    </p>
+  </section>
+
+  <section class="secao" aria-labelledby="prova">
+    <h2 id="prova">Como guardar a prova</h2>
+    <ul>
+      <li>Anote o número do protocolo, a data e o canal.</li>
+      <li>Salve o e-mail ou tire um print da conversa.</li>
+      <li>Peça e guarde a ordem de serviço, na entrada e na saída.</li>
+    </ul>
+    <p>
+      A reclamação feita ao fornecedor, quando comprovada, impede que o prazo para reclamar termine
+      até a resposta negativa, que deve ser clara (<Fonte codigo="cdc">CDC, art. 26, § 2º, I</Fonte>
+      ).
+    </p>
+  </section>
+
+  <section class="secao" aria-labelledby="sem-resposta">
+    <h2 id="sem-resposta">E se não resolverem?</h2>
+    <p>
+      Uma opção gratuita é o consumidor.gov.br. É preciso ter conta gov.br, e a empresa precisa
+      participar da plataforma. Ela tem até 10 dias para responder, segundo o{' '}
+      <Fonte codigo="consumidorGov">Ministério da Justiça</Fonte>. Responder não é o mesmo que
+      resolver. Você também pode procurar o Procon do seu estado ou da sua cidade.
+    </p>
+  </section>
+
+  <Links
+    links={[
+      { pagina: PAGINAS.conserto, texto: 'Contar o prazo de conserto' },
+      { pagina: PAGINAS.semNota, texto: 'Pedir a garantia sem a nota fiscal' },
+      { pagina: PAGINAS.garantiaNegada, texto: 'O que fazer se negaram a garantia' },
+      { pagina: PAGINAS.comoAcionar, texto: 'Como acionar a garantia, passo a passo' },
+    ]}
+  />
+
+  <Fontes codigos={['cdc', 'consumidorGov', 'idecDefeito', 'stjReparo', 'stjCelular']} />
+</Interna>
+
+<script>
+  import { ligarPaginaDeMensagem } from '../ferramentas/paginaMensagem';
+
+  ligarPaginaDeMensagem();
+</script>

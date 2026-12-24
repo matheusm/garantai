@@ -1,0 +1,11 @@
+{
+  "provisorio": true,
+  "nome": "Garantaí",
+  "slug": "garantai",
+  "esquema": "garantai",
+  "identificador": "dev.provisorio.garantai",
+  "dominio": "garantai.invalid",
+  "repositorio": "https://github.com/matheusm/garantai",
+  "lojaIos": null,
+  "lojaAndroid": null
+}

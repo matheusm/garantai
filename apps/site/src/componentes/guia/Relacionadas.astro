@@ -1,0 +1,47 @@
+---
+import type { Pagina } from '../../lib/paginas';
+
+interface Props {
+  paginas: readonly Pagina[];
+}
+
+const { paginas } = Astro.props;
+---
+
+<nav aria-labelledby="veja-tambem">
+  <h2 id="veja-tambem">Veja também</h2>
+  <ul>
+    {paginas.map(({ caminho, rotulo }) => (
+      <li>
+        <a href={caminho}>{rotulo}</a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  nav {
+    margin-top: 40px;
+  }
+
+  h2 {
+    font: var(--texto-feature-title);
+  }
+
+  ul {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li + li {
+    border-top: var(--divisoria);
+  }
+
+  a {
+    display: block;
+    padding-block: var(--espaco-row-block);
+    font: var(--texto-action);
+    text-underline-offset: 4px;
+  }
+</style>
